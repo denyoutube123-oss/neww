@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Everest — друкарня та видавництво, Черкаси</title>
+  <meta name="description" content="Друкарня та видавництво «Everest» у Черкасах: офсетний та цифровий друк, видавнича підготовка, палітурка.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Onest', 'system-ui', 'sans-serif'] },
+          colors: {
+            ink: '#0F172A',
+            paper: '#F8FAFC',
+            brand: { DEFAULT: '#1E3A8A', dark: '#172B68' },
+            cyan: { cmyk: '#0284C7' },
+            magenta: { cmyk: '#E11D48' }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+</svg>
+
+  <a href="#main" class="skip-link">Перейти до змісту</a>
+
+  <!-- HEADER -->
+  <header id="header" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+
+    <!-- Верхня смуга: телефони та мова -->
+    <div class="hidden lg:block bg-brand text-white text-sm">
+      <div class="mx-auto max-w-7xl px-6 h-10 flex items-center justify-between">
+        <p class="text-white/70">м. Черкаси</p>
+        <div class="flex items-center gap-6">
+          <a href="tel:+380672860161" class="font-medium hover:text-white/80 transition-colors">(067) 286-01-61</a>
+          <a href="tel:+380472503003" class="font-medium hover:text-white/80 transition-colors">(0472) 50-30-03</a>
+          <div class="lang-switch" role="group" aria-label="Мова сайту">
+            <button type="button" class="is-active" aria-pressed="true" data-lang="ua">UA</button>
+            <span aria-hidden="true">|</span>
+            <button type="button" aria-pressed="false" data-lang="ru">RU</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Основна смуга -->
+    <div class="mx-auto max-w-7xl px-6 h-[72px] flex items-center justify-between gap-6">
+
+      <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Everest — на головну">
+        <span class="cmyk-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="leading-none">
+          <span class="block text-2xl font-extrabold tracking-[0.12em] text-brand">EVEREST</span>
+          <span class="block mt-1 text-[11px] italic text-slate-500">Друкарня та видавництво</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:block" aria-label="Головне меню">
+        <ul class="flex items-center gap-8 text-[15px] font-medium">
+          <li><a class="nav-link" href="index.html#services">Послуги</a></li>
+          <li><a class="nav-link" href="index.html#publishing">Видавництво та палітурка</a></li>
+          <li><a class="nav-link" href="index.html#production">Виробництво</a></li>
+          <li><a class="nav-link" href="index.html#requirements">Вимоги до макетів</a></li>
+          <li><a class="nav-link" href="index.html#contacts">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button type="button" data-modal-open="calc-modal"
+          class="hidden sm:inline-flex btn-primary">Розрахувати тираж</button>
+        <button type="button" id="menu-toggle" class="lg:hidden burger" aria-expanded="false"
+          aria-controls="mobile-menu" aria-label="Відкрити меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобільне меню -->
+    <div id="mobile-menu" class="mobile-menu lg:hidden" hidden>
+      <nav class="mx-auto max-w-7xl px-6 py-4" aria-label="Мобільне меню">
+        <ul class="divide-y divide-slate-200 text-lg font-medium">
+          <li><a class="block py-3" href="index.html#services">Послуги</a></li>
+          <li><a class="block py-3" href="index.html#publishing">Видавництво та палітурка</a></li>
+          <li><a class="block py-3" href="index.html#production">Виробництво</a></li>
+          <li><a class="block py-3" href="index.html#requirements">Вимоги до макетів</a></li>
+          <li><a class="block py-3" href="index.html#contacts">Контакти</a></li>
+        </ul>
+        <div class="mt-4 flex flex-col gap-2 text-brand font-semibold">
+          <a href="tel:+380672860161">(067) 286-01-61</a>
+          <a href="tel:+380472503003">(0472) 50-30-03</a>
+        </div>
+        <div class="mt-5 flex items-center justify-between">
+          <div class="lang-switch lang-switch--light" role="group" aria-label="Мова сайту">
+            <button type="button" class="is-active" aria-pressed="true" data-lang="ua">UA</button>
+            <span aria-hidden="true">|</span>
+            <button type="button" aria-pressed="false" data-lang="ru">RU</button>
+          </div>
+          <button type="button" data-modal-open="calc-modal" class="btn-primary">Розрахувати тираж</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 2. HERO -->
+    <section id="top" class="mx-auto max-w-7xl px-6 pt-14 pb-16 lg:pt-20 lg:pb-24 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7">
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.05] tracking-tight">
+          Друкарня та видавництво повного циклу в Черкасах
+        </h1>
+        <p class="mt-6 max-w-[38rem] text-lg text-slate-600 leading-relaxed">
+          Виготовлення будь-якої поліграфії: від візитівок, флаєрів та етикеток до книг із присвоєнням ISBN. Власне виробництво без переплат посередникам.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button type="button" data-modal-open="calc-modal" class="btn-primary">Розрахувати вартість</button>
+          <button type="button" data-modal-open="diploma-modal" class="btn-secondary">Прошити диплом онлайн</button>
+        </div>
+        <ul class="advantages">
+          <li><strong>10+</strong> років досвіду</li>
+          <li>Власне обладнання</li>
+          <li>Доставка по Україні</li>
+        </ul>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="hero-photo hero-photo--tall">
+          <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=80"
+               alt="Стос книг у палітурці" width="1000" height="1250" loading="eager" onerror="this.remove()">
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ПОСЛУГИ -->
+    <section id="services" class="bg-white border-y border-slate-200 py-16 lg:py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <h2 class="section-title">Поліграфічні послуги</h2>
+        <p class="section-lead">Від малих рекламних тиражів до упаковки та архівної продукції.</p>
+        <div class="filter-bar" role="group" aria-label="Фільтр послуг">
+<button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Всі послуги</button>
+<button type="button" class="filter-btn" data-filter="ad" aria-pressed="false">Рекламна поліграфія</button>
+<button type="button" class="filter-btn" data-filter="multi" aria-pressed="false">Багатосторінкова продукція</button>
+<button type="button" class="filter-btn" data-filter="pack" aria-pressed="false">Упаковка та етикетка</button>
+<button type="button" class="filter-btn" data-filter="biz" aria-pressed="false">Ділова та архівна продукція</button>
+        </div>
+        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+<article class="service-card" data-category="ad">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--ad"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-doc"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Візитівки та флаєри</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Стандартні та нестандартні формати, різні види паперу й післядрукарська обробка.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="cards" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="ad">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--ad"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-doc"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Листівки, буклети, проспекти</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Рекламні матеріали з фальцюванням, біговкою та ламінацією.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="booklets" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="ad">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--ad"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-doc"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Плакати та афіші</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Великі формати для анонсів, акцій і подій.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="posters" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="ad">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--ad"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-doc"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Календарі</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Кишенькові, настільні та настінні календарі з вашим дизайном.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="calendars" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="ad">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--ad"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-doc"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Запрошення, наклейки, некхенгери</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Промо-матеріали для заходів і торгових точок.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="flyers" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="multi">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--multi"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-book"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Каталоги та журнали</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Багатосторінкові видання з якісною палітуркою.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="brochures" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="multi">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--multi"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-book"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Брошури, газети, інструкції</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Друк тиражами від малих до великих — офсетом або цифрою.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="brochures" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="multi">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--multi"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-book"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Блокноти, щоденники, планінги</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Фірмова канцелярія з вашим оформленням, включно з кубариками.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="other" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="pack">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--pack"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-box"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Картонна упаковка</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Коробки та упаковка з висічкою й біговкою.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="other" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="pack">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--pack"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-box"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Етикетки</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Етикетки для товарів різних розмірів і форм.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="labels" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="pack">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--pack"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-box"/></svg></span><span class="badge badge--magenta">Спеціалізована</span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Етикетка для маркування насіння</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Спеціалізована етикетка для насіннєвої продукції.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="labels" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="biz">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--biz"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-folder"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Фірмові та самокопіювальні бланки</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Бланки з нумерацією та перфорацією.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="forms" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="biz">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--biz"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-folder"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Папки</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">«На підпис», «Особова справа», вітальні, адресні, папки-меню та архівні.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="other" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="biz">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--biz"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-folder"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Короби для архівів</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Міцні короби для зберігання документів.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="other" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="biz">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--biz"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-folder"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Посвідчення та перепустки</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Посвідчення, перепустки, студентські квитки, залікові книжки.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="other" class="card-link">Замовити розрахунок</button>
+</article>
+<article class="service-card" data-category="biz">
+  <div class="flex items-start justify-between gap-3"><span class="service-icon service-icon--biz"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-folder"/></svg></span></div>
+  <h3 class="mt-4 text-lg font-bold leading-snug">Дипломи, грамоти, сертифікати, шильди</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">Нагородні та офіційні документи, у тому числі з тисненням.</p>
+  <button type="button" data-modal-open="calc-modal" data-calc="other" class="card-link">Замовити розрахунок</button>
+</article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ВИДАВНИЦТВО ТА ПАЛІТУРКА -->
+    <section id="publishing" class="mx-auto max-w-7xl px-6 py-16 lg:py-24">
+      <h2 class="section-title">Видавництво та палітурні роботи</h2>
+      <div class="mt-10 grid lg:grid-cols-2 gap-6">
+        <article class="pub-card pub-card--dark">
+          <h3 class="text-2xl font-bold">Видавничі послуги</h3>
+          <p class="mt-4 text-white/80 leading-relaxed">Випуск книг, монографій, авторефератів, довідників за державними та міжнародними стандартами.</p>
+          <ul class="pub-list">
+            <li>Присвоєння <strong>ISBN</strong></li>
+            <li>Генерація штрих-коду</li>
+            <li>Обов’язкова розсилка згідно із законодавством України</li>
+          </ul>
+          <button type="button" data-modal-open="calc-modal" data-calc="other" class="btn-primary mt-8">Розрахувати вартість</button>
+        </article>
+        <article class="pub-card pub-card--light">
+          <h3 class="text-2xl font-bold">Палітурні роботи та реставрація</h3>
+          <p class="mt-4 text-slate-600 leading-relaxed">Тверда та м’яка палітурка (КБС, пружина Wire-O), прошивка дипломів, курсових та дисертацій з тисненням.</p>
+          <ul class="pub-list">
+            <li>Прошивка документів для бухгалтерій, архівів, банків та юристів</li>
+            <li>Реставрація та ремонт книг</li>
+          </ul>
+          <button type="button" data-modal-open="diploma-modal" class="btn-secondary mt-8">Замовити прошивку</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. ТЕХНОЛОГІЇ -->
+    <section id="production" class="bg-white border-y border-slate-200 py-16 lg:py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <h2 class="section-title">Наші технології</h2>
+        <div class="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-16">
+          <div>
+            <h3 class="text-xl font-bold">Види друку</h3>
+            <dl class="tech-list">
+              <div><dt>Офсетний друк</dt><dd>Великі тиражі</dd></div>
+              <div><dt>Цифровий друк</dt><dd>Термінові тиражі</dd></div>
+              <div><dt>Широкоформатний друк</dt><dd>Креслення, схеми, архітектурні проєкти</dd></div>
+              <div><dt>Трафаретний друк</dt><dd>Нанесення на різні поверхні</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold">Додрукарська та післядрукарська обробка</h3>
+            <ul class="chips mt-5">
+              <li>Дизайн</li><li>Верстка</li><li>Ламінація</li><li>Вибіркове УФ-лакування</li><li>Тиснення</li>
+              <li>Висічка</li><li>Біговка</li><li>Фальцовка</li><li>Перфорація</li><li>Нумерація</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛИ САЙТУ -->
+    <div class="border-t border-slate-200"><section id="sections" class="mx-auto max-w-7xl px-6 py-16 lg:py-24">
+      <h2 class="section-title">Розділи сайту</h2>
+      <p class="section-lead">Докладніше про кожен напрямок.</p>
+      <ul class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <li><a class="tile" href="etiketka-nasinnya.html"><span class="tile__title">Етикетка для маркування насіння</span><span class="tile__text">Наша друкарня в Черкасах друкує та виготовляє етикетки для маркування насіння.</span></a></li>
+          <li><a class="tile" href="dyplom-online.html"><span class="tile__title">Підшити диплом онлайн</span><span class="tile__text">Прошиваємо дипломи, курсові та дисертації з тисненням. Оберіть переплет, завантажте PDF — решту зробимо ми.</span></a></li>
+          <li><a class="tile" href="kartonna-upakovka.html"><span class="tile__title">Картонна упаковка</span><span class="tile__text">Виготовляємо картонну упаковку з друком та післядрукарською обробкою.</span></a></li>
+          <li><a class="tile" href="ofsetnyj-druk.html"><span class="tile__title">Офсетний друк</span><span class="tile__text">Офсетний друк — вибір для великих тиражів: стабільна якість і нижча вартість одного примірника.</span></a></li>
+          <li><a class="tile" href="tsyfrovyj-druk.html"><span class="tile__title">Цифровий друк</span><span class="tile__text">Цифровий друк підходить для термінових і невеликих тиражів без підготовки друкарських форм.</span></a></li>
+          <li><a class="tile" href="shyrokoformatnyj-druk.html"><span class="tile__title">Широкоформатний друк</span><span class="tile__text">Широкоформатний друк для креслень, схем і архітектурних проєктів.</span></a></li>
+          <li><a class="tile" href="trafaretnyj-druk.html"><span class="tile__title">Трафаретний друк</span><span class="tile__text">Трафаретний друк — нанесення зображення через сітчастий трафарет.</span></a></li>
+          <li><a class="tile" href="vydavnytstvo.html"><span class="tile__title">Видавництво</span><span class="tile__text">Випускаємо книги, монографії, автореферати та довідники за державними й міжнародними стандартами.</span></a></li>
+          <li><a class="tile" href="perepletni-roboty.html"><span class="tile__title">Палітурні роботи</span><span class="tile__text">Тверда та м’яка палітурка, прошивка документів і реставрація книг.</span></a></li>
+          <li><a class="tile" href="dopechatna-pidgotovka.html"><span class="tile__title">Допечатна підготовка</span><span class="tile__text">Готуємо макет до друку: від ідеї до готового файлу.</span></a></li>
+          <li><a class="tile" href="postpechatni-roboty.html"><span class="tile__title">Післядрукарська обробка</span><span class="tile__text">Післядрукарська обробка надає виробу завершений вигляд і захищає його.</span></a></li>
+          <li><a class="tile" href="shkilni-shchodennyky.html"><span class="tile__title">Шкільні щоденники на замовлення</span><span class="tile__text">Індивідуальні шкільні щоденники з інформацією на розсуд адміністрації школи. Друк за вашим макетом або допоможемо розробити власний дизайн.</span></a></li>
+      </ul>
+    </section></div>
+
+    <!-- 6. ВИМОГИ ТА FAQ -->
+    <div class="border-t border-slate-200"><section id="requirements" class="mx-auto max-w-7xl px-6 py-16 lg:py-24 grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4">
+        <h2 class="section-title">Вимоги до макетів та часті питання</h2>
+        <p class="section-lead">Підготуйте файл за цими правилами — і друк пройде без правок.</p>
+        <button type="button" data-modal-open="calc-modal" class="btn-primary mt-6">Надіслати макет</button>
+      </div>
+      <div class="lg:col-span-8" data-accordion>
+        <h3 class="acc-group">Вимоги до макетів</h3>
+<div class="acc-item">
+  <h4><button type="button" id="acc-t-1" class="acc-btn" data-accordion-trigger aria-expanded="false" aria-controls="acc-p-1"><span>Які формати файлів ви приймаєте?</span><span class="acc-icon" aria-hidden="true"></span></button></h4>
+  <div id="acc-p-1" data-accordion-panel role="region" aria-labelledby="acc-t-1"><p class="acc-body">Макети приймаємо у PDF, TIFF та AI. Найзручніший формат — PDF: у ньому зберігаються шрифти й зображення. Файл можна додати у формі розрахунку.</p></div>
+</div>
+<div class="acc-item">
+  <h4><button type="button" id="acc-t-2" class="acc-btn" data-accordion-trigger aria-expanded="false" aria-controls="acc-p-2"><span>Яка колірна модель потрібна?</span><span class="acc-icon" aria-hidden="true"></span></button></h4>
+  <div id="acc-p-2" data-accordion-panel role="region" aria-labelledby="acc-t-2"><p class="acc-body">CMYK. Файли в RGB під час друку змінюють відтінки, тому конвертуйте макет у CMYK заздалегідь, щоб бачити реальний результат.</p></div>
+</div>
+<div class="acc-item">
+  <h4><button type="button" id="acc-t-3" class="acc-btn" data-accordion-trigger aria-expanded="false" aria-controls="acc-p-3"><span>Яка роздільна здатність зображень?</span><span class="acc-icon" aria-hidden="true"></span></button></h4>
+  <div id="acc-p-3" data-accordion-panel role="region" aria-labelledby="acc-t-3"><p class="acc-body">300 dpi для растрових зображень у масштабі 100%. Картинки з низькою роздільною здатністю друкуються нечітко.</p></div>
+</div>
+<div class="acc-item">
+  <h4><button type="button" id="acc-t-4" class="acc-btn" data-accordion-trigger aria-expanded="false" aria-controls="acc-p-4"><span>Що таке вильоти під обріз?</span><span class="acc-icon" aria-hidden="true"></span></button></h4>
+  <div id="acc-p-4" data-accordion-panel role="region" aria-labelledby="acc-t-4"><p class="acc-body">Фон та зображення, що йдуть до краю аркуша, потрібно продовжити за межі формату на 2–5 мм з кожного боку. Тексти й логотипи не розміщуйте надто близько до краю.</p></div>
+</div>
+<div class="acc-item">
+  <h4><button type="button" id="acc-t-5" class="acc-btn" data-accordion-trigger aria-expanded="false" aria-controls="acc-p-5"><span>Що робити зі шрифтами?</span><span class="acc-icon" aria-hidden="true"></span></button></h4>
+  <div id="acc-p-5" data-accordion-panel role="region" aria-labelledby="acc-t-5"><p class="acc-body">Переведіть шрифти в криві або вбудуйте їх у PDF. Інакше під час відкриття файлу шрифт може замінитися, і текст зміниться.</p></div>
+</div>
+        <h3 class="acc-group mt-10">Часті питання</h3>
+<div class="acc-item">
+  <h4><button type="button" id="acc-t-6" class="acc-btn" data-accordion-trigger aria-expanded="false" aria-controls="acc-p-6"><span>Які терміни виготовлення?</span><span class="acc-icon" aria-hidden="true"></span></button></h4>
+  <div id="acc-p-6" data-accordion-panel role="region" aria-labelledby="acc-t-6"><p class="acc-body">Залежать від виду продукції, тиражу та обробки. Термінові невеликі тиражі зазвичай друкують цифровим способом. Точний термін назве менеджер під час розрахунку.</p></div>
+</div>
+<div class="acc-item">
+  <h4><button type="button" id="acc-t-7" class="acc-btn" data-accordion-trigger aria-expanded="false" aria-controls="acc-p-7"><span>Який мінімальний тираж?</span><span class="acc-icon" aria-hidden="true"></span></button></h4>
+  <div id="acc-p-7" data-accordion-panel role="region" aria-labelledby="acc-t-7"><p class="acc-body">Малі тиражі виготовляємо цифровим друком, великі — офсетним. Мінімальну кількість для вашого виробу уточніть у менеджера або через форму розрахунку.</p></div>
+</div>
+<div class="acc-item">
+  <h4><button type="button" id="acc-t-8" class="acc-btn" data-accordion-trigger aria-expanded="false" aria-controls="acc-p-8"><span>Чи є доставка?</span><span class="acc-icon" aria-hidden="true"></span></button></h4>
+  <div id="acc-p-8" data-accordion-panel role="region" aria-labelledby="acc-t-8"><p class="acc-body">Так, доставляємо замовлення по Україні. Умови та вартість залежать від обсягу й адреси — їх узгоджує менеджер.</p></div>
+</div>
+<div class="acc-item">
+  <h4><button type="button" id="acc-t-9" class="acc-btn" data-accordion-trigger aria-expanded="false" aria-controls="acc-p-9"><span>Чи можна замовити дизайн і верстку?</span><span class="acc-icon" aria-hidden="true"></span></button></h4>
+  <div id="acc-p-9" data-accordion-panel role="region" aria-labelledby="acc-t-9"><p class="acc-body">Так, дизайн і верстка входять до наших додрукарських послуг. Вартість залежить від складності, її назве менеджер.</p></div>
+</div>
+      </div>
+    </section></div>
+
+    <!-- 7. КОНТАКТИ -->
+    <section id="contacts" class="bg-white border-t border-slate-200 py-16 lg:py-24">
+      <div class="mx-auto max-w-7xl px-6 grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5">
+          <h2 class="section-title">Контакти</h2>
+          <address class="mt-8 not-italic grid gap-6">
+            <div><p class="contact-label">Адреса</p><p class="text-lg font-medium">вулиця Смілянська, 120/1, Черкаси, Черкаська область, Україна, 18000</p></div>
+            <div><p class="contact-label">Телефони</p>
+              <p class="grid gap-1 text-lg font-medium text-brand">
+                <a href="tel:+380472503003">(0472) 50-30-03</a>
+                <a href="tel:+380472636915">(0472) 63-69-15</a>
+                <a href="tel:+380672860161">(067) 286-01-61</a>
+              </p></div>
+            <div><p class="contact-label">E-mail</p><a class="text-lg font-medium text-brand" href="mailto:druk_r@ukr.net">druk_r@ukr.net</a></div>
+          </address>
+          <button type="button" data-modal-open="calc-modal" class="btn-primary mt-8">Розрахувати вартість</button>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="map-wrap">
+            <iframe title="Карта: Everest, вулиця Смілянська, 120/1, Черкаси" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+              src="https://www.google.com/maps?q=49.4231235,32.0400444&hl=uk&z=17&output=embed"></iframe>
+          </div>
+          <a class="map-link" href="https://maps.app.goo.gl/RZNah455scc2G3R76" target="_blank" rel="noopener">Відкрити в Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- МОДАЛЬНЕ ВІКНО: розрахунок вартості -->
+  <dialog id="calc-modal" class="modal" aria-labelledby="calc-title">
+    <div class="modal__panel">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 id="calc-title" class="text-2xl font-bold">Розрахувати вартість</h2>
+          <p class="mt-1 text-sm text-slate-600">Орієнтовний розрахунок і заявка: менеджер уточнить деталі та підтвердить вартість.</p>
+        </div>
+        <button type="button" class="modal__close" data-modal-close aria-label="Закрити">×</button>
+      </div>
+      <form class="mt-6 grid gap-4" data-form novalidate>
+        <input type="hidden" name="estimate">
+        <label class="field"><span>Тип продукції</span><select name="product" required></select></label>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="field" data-calc-row="format" hidden><span>Формат</span><select name="format"></select></label>
+          <label class="field" data-calc-row="paper" hidden><span>Папір</span><select name="paper"></select></label>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="field"><span>Тираж, шт.</span><input type="number" name="qty" min="1" inputmode="numeric" placeholder="500" required></label>
+          <label class="field" data-calc-row="colors" hidden><span>Друк</span><select name="colors"></select></label>
+        </div>
+        <label class="field" data-calc-row="pages" hidden><span>Кількість сторінок</span><input type="number" name="pages" min="4" step="2" inputmode="numeric"></label>
+        <fieldset class="field" data-calc-row="options" hidden><legend class="mb-1">Додаткова обробка</legend><div id="calc-options" class="flex flex-wrap gap-2"></div></fieldset>
+
+        <div class="calc-result" aria-live="polite">
+          <p class="calc-result__label">Орієнтовна вартість</p>
+          <p class="calc-result__sum" data-calc-sum>—</p>
+          <p class="calc-result__note" data-calc-note>Оберіть продукцію та вкажіть тираж.</p>
+        </div>
+        <p class="text-xs text-slate-500 -mt-2">*Остаточну вартість підтвердить менеджер після перевірки макета.</p>
+
+        <div class="field"><span>Макет</span>
+          <label class="field-file"><input type="file" name="layout" accept=".pdf,.tif,.tiff,.ai,.zip,.jpg,.jpeg,.png">
+            <span data-file-label data-default="Прикріпити файл макета (PDF, TIFF, AI)">Прикріпити файл макета (PDF, TIFF, AI)</span></label></div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="field"><span>Ім’я</span><input type="text" name="name" autocomplete="name" required></label>
+          <label class="field"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" placeholder="(067) 000-00-00" required></label>
+        </div>
+        <label class="field"><span>Коментар</span><textarea name="comment" rows="2" placeholder="Додаткові побажання"></textarea></label>
+        <p class="form-error text-sm text-magenta-cmyk" role="alert" hidden></p>
+        <button type="submit" class="btn-primary justify-center">Надіслати запит</button>
+      </form>
+      <div class="form-success mt-6" hidden>
+        <p class="text-xl font-semibold">Дякуємо! Запит надіслано.</p>
+        <p class="mt-2 text-slate-600">Ми зателефонуємо вам найближчим часом.</p>
+        <button type="button" class="btn-secondary mt-5" data-modal-close>Закрити</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- МОДАЛЬНЕ ВІКНО: прошивка диплома -->
+  <dialog id="diploma-modal" class="modal" aria-labelledby="diploma-title">
+    <div class="modal__panel">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 id="diploma-title" class="text-2xl font-bold">Прошити диплом онлайн</h2>
+          <p class="mt-1 text-sm text-slate-600">Диплом, дисертація, курсова: оберіть переплет і завантажте PDF.</p>
+        </div>
+        <button type="button" class="modal__close" data-modal-close aria-label="Закрити">×</button>
+      </div>
+      <form class="mt-6 grid gap-5" data-form novalidate>
+        <fieldset class="field"><legend class="mb-1">Тип переплету</legend>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="choice"><input type="radio" name="binding" value="Тверда палітурка" checked><span>Тверда палітурка</span></label>
+            <label class="choice"><input type="radio" name="binding" value="Пружина"><span>Пружина</span></label>
+          </div></fieldset>
+        <fieldset class="field"><legend class="mb-1">Колір обкладинки</legend>
+          <div class="flex flex-wrap gap-2">
+            <label class="swatch"><input type="radio" name="color" value="Синій" checked><span><i style="background:#1E3A8A"></i>Синій</span></label>
+            <label class="swatch"><input type="radio" name="color" value="Чорний"><span><i style="background:#0F172A"></i>Чорний</span></label>
+            <label class="swatch"><input type="radio" name="color" value="Бордовий"><span><i style="background:#7F1D1D"></i>Бордовий</span></label>
+            <label class="swatch"><input type="radio" name="color" value="Зелений"><span><i style="background:#14532D"></i>Зелений</span></label>
+          </div></fieldset>
+        <div class="grid gap-3">
+          <label class="check"><input type="checkbox" name="emboss" data-toggle-target="emboss-text"><span>Додати тиснення</span></label>
+          <label class="field" id="emboss-text" hidden><span>Текст для тиснення</span>
+            <input type="text" name="emboss_text" placeholder="Прізвище, тема роботи, рік"></label>
+        </div>
+        <div class="field"><span>Файл у форматі PDF</span>
+          <label class="field-file"><input type="file" name="pdf" accept=".pdf,application/pdf">
+            <span data-file-label data-default="Завантажити PDF">Завантажити PDF</span></label></div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="field"><span>Ім’я</span><input type="text" name="name" autocomplete="name" required></label>
+          <label class="field"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" placeholder="(067) 000-00-00" required></label>
+        </div>
+        <p class="form-error text-sm text-magenta-cmyk" role="alert" hidden></p>
+        <button type="submit" class="btn-primary justify-center">Надіслати замовлення</button>
+      </form>
+      <div class="form-success mt-6" hidden>
+        <p class="text-xl font-semibold">Дякуємо! Замовлення прийнято.</p>
+        <p class="mt-2 text-slate-600">Менеджер зв’яжеться з вами для підтвердження.</p>
+        <button type="button" class="btn-secondary mt-5" data-modal-close>Закрити</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="bg-ink text-white/70 text-sm">
+    <div class="mx-auto max-w-7xl px-6 py-8 flex flex-col sm:flex-row gap-3 justify-between">
+      <p>© 2012–2026 Друкарня та видавництво «Everest», м. Черкаси</p>
+      <a href="#top" class="hover:text-white transition-colors">Нагору</a>
+    </div>
+  </footer>
+
+  <script src="js/prices.js"></script>
+  <script src="js/i18n-ru.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

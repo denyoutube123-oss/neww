@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Післядрукарська обробка — Everest, Черкаси</title>
+  <meta name="description" content="Післядрукарська обробка надає виробу завершений вигляд і захищає його.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Onest', 'system-ui', 'sans-serif'] },
+          colors: {
+            ink: '#0F172A',
+            paper: '#F8FAFC',
+            brand: { DEFAULT: '#1E3A8A', dark: '#172B68' },
+            cyan: { cmyk: '#0284C7' },
+            magenta: { cmyk: '#E11D48' }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+
+  <a href="#main" class="skip-link">Перейти до змісту</a>
+
+  <!-- HEADER -->
+  <header id="header" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+
+    <!-- Верхня смуга: телефони та мова -->
+    <div class="hidden lg:block bg-brand text-white text-sm">
+      <div class="mx-auto max-w-7xl px-6 h-10 flex items-center justify-between">
+        <p class="text-white/70">м. Черкаси</p>
+        <div class="flex items-center gap-6">
+          <a href="tel:+380672860161" class="font-medium hover:text-white/80 transition-colors">(067) 286-01-61</a>
+          <a href="tel:+380472503003" class="font-medium hover:text-white/80 transition-colors">(0472) 50-30-03</a>
+          <div class="lang-switch" role="group" aria-label="Мова сайту">
+            <button type="button" class="is-active" aria-pressed="true" data-lang="ua">UA</button>
+            <span aria-hidden="true">|</span>
+            <button type="button" aria-pressed="false" data-lang="ru">RU</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Основна смуга -->
+    <div class="mx-auto max-w-7xl px-6 h-[72px] flex items-center justify-between gap-6">
+
+      <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Everest — на головну">
+        <span class="cmyk-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="leading-none">
+          <span class="block text-2xl font-extrabold tracking-[0.12em] text-brand">EVEREST</span>
+          <span class="block mt-1 text-[11px] italic text-slate-500">Друкарня та видавництво</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:block" aria-label="Головне меню">
+        <ul class="flex items-center gap-8 text-[15px] font-medium">
+          <li><a class="nav-link" href="index.html#services">Послуги</a></li>
+          <li><a class="nav-link" href="index.html#publishing">Видавництво та палітурка</a></li>
+          <li><a class="nav-link" href="index.html#production">Виробництво</a></li>
+          <li><a class="nav-link" href="index.html#requirements">Вимоги до макетів</a></li>
+          <li><a class="nav-link" href="index.html#contacts">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button type="button" data-modal-open="calc-modal"
+          class="hidden sm:inline-flex btn-primary">Розрахувати тираж</button>
+        <button type="button" id="menu-toggle" class="lg:hidden burger" aria-expanded="false"
+          aria-controls="mobile-menu" aria-label="Відкрити меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобільне меню -->
+    <div id="mobile-menu" class="mobile-menu lg:hidden" hidden>
+      <nav class="mx-auto max-w-7xl px-6 py-4" aria-label="Мобільне меню">
+        <ul class="divide-y divide-slate-200 text-lg font-medium">
+          <li><a class="block py-3" href="index.html#services">Послуги</a></li>
+          <li><a class="block py-3" href="index.html#publishing">Видавництво та палітурка</a></li>
+          <li><a class="block py-3" href="index.html#production">Виробництво</a></li>
+          <li><a class="block py-3" href="index.html#requirements">Вимоги до макетів</a></li>
+          <li><a class="block py-3" href="index.html#contacts">Контакти</a></li>
+        </ul>
+        <div class="mt-4 flex flex-col gap-2 text-brand font-semibold">
+          <a href="tel:+380672860161">(067) 286-01-61</a>
+          <a href="tel:+380472503003">(0472) 50-30-03</a>
+        </div>
+        <div class="mt-5 flex items-center justify-between">
+          <div class="lang-switch lang-switch--light" role="group" aria-label="Мова сайту">
+            <button type="button" class="is-active" aria-pressed="true" data-lang="ua">UA</button>
+            <span aria-hidden="true">|</span>
+            <button type="button" aria-pressed="false" data-lang="ru">RU</button>
+          </div>
+          <button type="button" data-modal-open="calc-modal" class="btn-primary">Розрахувати тираж</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="mx-auto max-w-7xl px-6 py-10 lg:py-14">
+    <nav class="breadcrumbs" aria-label="Навігація"><a href="index.html">Головна</a><span aria-hidden="true">/</span><span>Післядрукарська обробка</span></nav>
+    <div class="mt-6 grid lg:grid-cols-12 gap-8 lg:gap-10">
+      <aside class="lg:col-span-3">
+        <p class="side-nav__title">Розділи</p>
+        <nav class="side-nav" aria-label="Розділи сайту">
+          <ul>
+            <li><a href="etiketka-nasinnya.html">Етикетка для насіння</a></li>
+            <li><a href="dyplom-online.html">Підшити диплом онлайн</a></li>
+            <li><a href="kartonna-upakovka.html">Картонна упаковка</a></li>
+            <li><a href="ofsetnyj-druk.html">Офсетний друк</a></li>
+            <li><a href="tsyfrovyj-druk.html">Цифровий друк</a></li>
+            <li><a href="shyrokoformatnyj-druk.html">Широкоформатний друк</a></li>
+            <li><a href="trafaretnyj-druk.html">Трафаретний друк</a></li>
+            <li><a href="vydavnytstvo.html">Видавництво</a></li>
+            <li><a href="perepletni-roboty.html">Палітурні роботи</a></li>
+            <li><a href="dopechatna-pidgotovka.html">Допечатна підготовка</a></li>
+            <li><a href="postpechatni-roboty.html" aria-current="page">Післядрукарська обробка</a></li>
+            <li><a href="shkilni-shchodennyky.html">Шкільні щоденники</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <article class="lg:col-span-9">
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">Післядрукарська обробка</h1>
+        <p class="mt-5 max-w-[44rem] text-lg text-slate-600 leading-relaxed">Післядрукарська обробка надає виробу завершений вигляд і захищає його.</p>
+        <figure class="page-figure">
+          <img src="images/postpechatni-roboty.jpg" alt="Післядрукарська обробка" loading="lazy" onerror="this.parentNode.remove()">
+        </figure>
+<h2 class="mt-10 text-2xl font-bold">Види робіт</h2>
+        <div class="mt-5 grid sm:grid-cols-2 gap-5">
+            <article class="work-card">
+              <figure class="work-photo"><img src="images/postpechatni/vysichka.jpg" alt="Висічка" loading="lazy" onerror="this.parentNode.remove()"></figure>
+              <h3>Висічка</h3>
+              <p>Вирубка, що надає готовим виробам незвичайної форми, рідше — прорізування в них отворів і порожнин. Матеріал — папір і картон. Застосовується для кишенькових календариків, фірмових папок, рекламних конструкцій, листівок і картонної упаковки. Виконуємо висічку на тигельних пресах.</p>
+            </article>
+            <article class="work-card">
+              <figure class="work-photo"><img src="images/postpechatni/shtampy.jpg" alt="Штампи для висічки" loading="lazy" onerror="this.parentNode.remove()"></figure>
+              <h3>Штампи для висічки</h3>
+              <p>Вирізання відбувається за зовнішнім контуром за допомогою висікального штампа (фасонного ножа). Більшість штампів можна використовувати багаторазово, що здешевлює повторний тираж. У нас є великий набір готових штампів для часто замовлюваних виробів — це економить час і гроші.</p>
+            </article>
+            <article class="work-card">
+              <figure class="work-photo"><img src="images/postpechatni/bihovka.jpg" alt="Біговка" loading="lazy" onerror="this.parentNode.remove()"></figure>
+              <h3>Біговка</h3>
+              <p>Формування на аркуші заглиблених ліній у місцях майбутніх згинів. Лінії біговки захищають місце згину від розтріскування паперу та фарби. Зазвичай застосовується для щільного паперу (від 170 г/м²) і картону: листівки, календарі, буклети, запрошення.</p>
+            </article>
+            <article class="work-card">
+              <figure class="work-photo"><img src="images/postpechatni/laminuvannya.jpg" alt="Ламінування: матове та глянцеве" loading="lazy" onerror="this.parentNode.remove()"></figure>
+              <h3>Ламінування: матове та глянцеве</h3>
+              <p>Глянцева ламінація — найпопулярніша: підсилює колір, додає насиченості та яскравості. Підходить для документів, календарів, каталогів, постерів, листівок, фотографій, меню ресторанів. Матова дає приглушений оксамитовий вигляд. Товщина плівки — від 25 до 250 мкм.</p>
+            </article>
+            <article class="work-card">
+              <figure class="work-photo"><img src="images/postpechatni/uf-lak.jpg" alt="Лакування (УФ-лак)" loading="lazy" onerror="this.parentNode.remove()"></figure>
+              <h3>Лакування (УФ-лак)</h3>
+              <p>Покриття чистих або запечатаних аркушів паперу чи картону лаком, що твердне під дією ультрафіолету. Дає глянцевий або матовий ефект і підвищує зносостійкість виробу. Покриття може бути суцільним або вибірковим.</p>
+            </article>
+            <article class="work-card">
+              <figure class="work-photo"><img src="images/postpechatni/kbs.jpg" alt="Клейове безшвейне скріплення (КБС)" loading="lazy" onerror="this.parentNode.remove()"></figure>
+              <h3>Клейове безшвейне скріплення (КБС)</h3>
+              <p>Скріплення аркушів блока термоклеєм, який наноситься на зріз торця. Застосовується для багатосторінкових брошур із товщиною корінця від 3 до 50 мм, блокнотів, книг і брошур у м’якій палітурці. На обкладинці для зручності відкривання робиться біговка.</p>
+            </article>
+            <article class="work-card">
+              <figure class="work-photo"><img src="images/postpechatni/listopidbir.jpg" alt="Листопідбір" loading="lazy" onerror="this.parentNode.remove()"></figure>
+              <h3>Листопідбір</h3>
+              <p>Підбір надрукованих або сфальцьованих аркушів у блоки для подальшої обробки. Вручну це довго й трудомістко, тому виконується на листопідбірних автоматах — швидко та з мінімальним браком. Застосовується для книг, брошур, самокопіювальних бланків, прайс-листів, каталогів і блокнотів.</p>
+            </article>
+            <article class="work-card">
+              <figure class="work-photo"><img src="images/postpechatni/broshuruvannya.jpg" alt="Брошурування" loading="lazy" onerror="this.parentNode.remove()"></figure>
+              <h3>Брошурування</h3>
+              <p>Брошурування на металеві скоби — дешевий і практичний варіант для невеликої кількості сторінок у м’якій обкладинці: вшивають втачку (збоку корінця) або внакидку (на лицьовому боці з краю). Брошурування на металеву чи пластикову пружину — найпоширеніше: до 130 аркушів металевою і до 500 пластиковою.</p>
+            </article>
+            <article class="work-card">
+              <figure class="work-photo"><img src="images/postpechatni/wire-o.jpg" alt="Навивка Wire-O" loading="lazy" onerror="this.parentNode.remove()"></figure>
+              <h3>Навивка Wire-O</h3>
+              <p>Навивка на металеву пружину Wire-O надає виробу завершеного вигляду та міцності. Використовується для блокнотів, каталогів, календарів. Аркуші перфоруються по краю й скріплюються пружиною. Можливе скріплення блока від 30 до 100 аркушів офсетного паперу 80 г/м² + 2 обкладинки. Крок пружини 3:1 (3 петлі на дюйм).</p>
+            </article>
+            <article class="work-card">
+              <figure class="work-photo"><img src="images/postpechatni/numeratsiya.jpg" alt="Нумерація" loading="lazy" onerror="this.parentNode.remove()"></figure>
+              <h3>Нумерація</h3>
+              <p>Нанесення порядкових номерів із заданого діапазону за технічним завданням за допомогою нумератора; можна нанести кілька номерів. Застосовується для бланків, квитанцій, дисконтних карт, квитків, накладних, путівок, БСО. Часто складається із серії та номера й наноситься двома копіями — на корінець і на «основу» бланка.</p>
+            </article>
+            <article class="work-card">
+              <figure class="work-photo"><img src="images/postpechatni/perforatsiya.jpg" alt="Перфорація" loading="lazy" onerror="this.parentNode.remove()"></figure>
+              <h3>Перфорація</h3>
+              <p>Просічка ножем на папері штрихів (правильно розташованих отворів) — лінії відриву. Завдяки перфорації виріб легко й рівно можна відірвати або скласти. Використовується для лінії відриву на запрошенні, квитку, листівці, анкеті чи квитанції.</p>
+            </article>
+        </div>
+
+        <h2 id="falcovka" class="mt-14 text-2xl font-bold">Фальцовка</h2>
+        <p class="mt-3 max-w-[44rem] text-slate-600 leading-relaxed">Складання аркуша за лінією згину. Варіантів фальцовки багато.</p>
+        <h3 class="mt-6 font-bold text-lg">За кількістю згинів</h3>
+        <p class="mt-2 max-w-[44rem] text-slate-600 leading-relaxed">Фальцовка буває одно-, дво-, три- та чотиризгинною. Відповідно утворюються зошити на 4, 8, 16 і 32 сторінки.</p>
+        <ul class="chips mt-4">
+              <li>1 згин — 4 сторінки</li>
+              <li>2 згини — 8 сторінок</li>
+              <li>3 згини — 16 сторінок</li>
+              <li>4 згини — 32 сторінки</li>
+        </ul>
+        <h3 class="mt-8 font-bold text-lg">За розташуванням згинів</h3>
+        <div class="mt-4 grid sm:grid-cols-3 gap-5">
+            <article class="work-card">
+              <svg viewBox="0 0 160 110" class="fold-svg" role="img" aria-hidden="true"><rect x="10" y="10" width="140" height="90" rx="4" fill="#fff" stroke="currentColor" stroke-width="1.5"/><line x1="45" y1="10" x2="45" y2="100" stroke="#E11D48" stroke-width="2" stroke-dasharray="6 5"/><line x1="80" y1="10" x2="80" y2="100" stroke="#E11D48" stroke-width="2" stroke-dasharray="6 5"/><line x1="115" y1="10" x2="115" y2="100" stroke="#E11D48" stroke-width="2" stroke-dasharray="6 5"/></svg>
+              <h3>Паралельна</h3>
+              <p>Кожен наступний згин паралельний попередньому.</p>
+            </article>
+            <article class="work-card">
+              <svg viewBox="0 0 160 110" class="fold-svg" role="img" aria-hidden="true"><rect x="10" y="10" width="140" height="90" rx="4" fill="#fff" stroke="currentColor" stroke-width="1.5"/><line x1="80" y1="10" x2="80" y2="100" stroke="#E11D48" stroke-width="2" stroke-dasharray="6 5"/><line x1="10" y1="55" x2="150" y2="55" stroke="#E11D48" stroke-width="2" stroke-dasharray="6 5"/></svg>
+              <h3>Перпендикулярна</h3>
+              <p>Кожен наступний згин перпендикулярний попередньому.</p>
+            </article>
+            <article class="work-card">
+              <svg viewBox="0 0 160 110" class="fold-svg" role="img" aria-hidden="true"><rect x="10" y="10" width="140" height="90" rx="4" fill="#fff" stroke="currentColor" stroke-width="1.5"/><line x1="45" y1="10" x2="45" y2="100" stroke="#E11D48" stroke-width="2" stroke-dasharray="6 5"/><line x1="80" y1="10" x2="80" y2="100" stroke="#E11D48" stroke-width="2" stroke-dasharray="6 5"/><line x1="80" y1="55" x2="150" y2="55" stroke="#E11D48" stroke-width="2" stroke-dasharray="6 5"/></svg>
+              <h3>Комбінована</h3>
+              <p>Частина згинів паралельна, частина — перпендикулярна.</p>
+            </article>
+        </div>
+        <p class="mt-6 max-w-[44rem] text-slate-600 leading-relaxed">Фальцовку виробів цифрового друку не рекомендують через осипання тонера на лінії фальцу. Існують машини, що біговують і фальцюють виріб за один прогін.</p>
+
+        <h2 id="tysnennya" class="mt-14 text-2xl font-bold">Тиснення</h2>
+        <p class="mt-3 max-w-[44rem] text-slate-600 leading-relaxed">Рельєфне або металізоване зображення на папері й картоні. Використовують для обкладинок, візитівок, запрошень і упаковки.</p>
+        <div class="mt-5 grid sm:grid-cols-3 gap-5">
+            <article class="work-card">
+              <figure class="work-photo"><img src="images/postpechatni/tysnennya-folgoyu.jpg" alt="Тиснення фольгою" loading="lazy" onerror="this.parentNode.remove()"></figure>
+              <h3>Тиснення фольгою</h3>
+              <p>Процес перенесення зображення на папір, шкіру, пластик чи інший матеріал за допомогою кліше й фольги, нагрітих до певної температури.</p>
+            </article>
+            <article class="work-card">
+              <figure class="work-photo"><img src="images/postpechatni/blint.jpg" alt="Блінт (сліпе тиснення)" loading="lazy" onerror="this.parentNode.remove()"></figure>
+              <h3>Блінт (сліпе тиснення)</h3>
+              <p>Виконується за тим самим принципом, що й тиснення фольгою, але без фольги: зображення просто вдавлюється в матеріал.</p>
+            </article>
+            <article class="work-card">
+              <figure class="work-photo"><img src="images/postpechatni/kongrev.jpg" alt="Конгревне тиснення" loading="lazy" onerror="this.parentNode.remove()"></figure>
+              <h3>Конгревне тиснення</h3>
+              <p>Створення рельєфного зображення за допомогою кліше для конгрева (матриці) і пуансона (контрматриці). Під час пресування між ними зображення стає опуклим. Можливе як з фольгою, так і без неї, на різних матеріалах.</p>
+            </article>
+        </div>
+
+        <div class="page-cta">
+          <div>
+            <p class="font-bold text-lg">Потрібна консультація?</p>
+            <p class="mt-1 text-slate-600">Точну вартість і терміни назве менеджер після оцінки макета.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <button type="button" data-modal-open="calc-modal" data-calc="flyers" class="btn-primary">Розрахувати вартість</button>
+            <a href="tel:+380672860161" class="font-semibold text-brand">(067) 286-01-61</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- МОДАЛЬНЕ ВІКНО: розрахунок вартості -->
+  <dialog id="calc-modal" class="modal" aria-labelledby="calc-title">
+    <div class="modal__panel">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 id="calc-title" class="text-2xl font-bold">Розрахувати вартість</h2>
+          <p class="mt-1 text-sm text-slate-600">Орієнтовний розрахунок і заявка: менеджер уточнить деталі та підтвердить вартість.</p>
+        </div>
+        <button type="button" class="modal__close" data-modal-close aria-label="Закрити">×</button>
+      </div>
+      <form class="mt-6 grid gap-4" data-form novalidate>
+        <input type="hidden" name="estimate">
+        <label class="field"><span>Тип продукції</span><select name="product" required></select></label>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="field" data-calc-row="format" hidden><span>Формат</span><select name="format"></select></label>
+          <label class="field" data-calc-row="paper" hidden><span>Папір</span><select name="paper"></select></label>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="field"><span>Тираж, шт.</span><input type="number" name="qty" min="1" inputmode="numeric" placeholder="500" required></label>
+          <label class="field" data-calc-row="colors" hidden><span>Друк</span><select name="colors"></select></label>
+        </div>
+        <label class="field" data-calc-row="pages" hidden><span>Кількість сторінок</span><input type="number" name="pages" min="4" step="2" inputmode="numeric"></label>
+        <fieldset class="field" data-calc-row="options" hidden><legend class="mb-1">Додаткова обробка</legend><div id="calc-options" class="flex flex-wrap gap-2"></div></fieldset>
+
+        <div class="calc-result" aria-live="polite">
+          <p class="calc-result__label">Орієнтовна вартість</p>
+          <p class="calc-result__sum" data-calc-sum>—</p>
+          <p class="calc-result__note" data-calc-note>Оберіть продукцію та вкажіть тираж.</p>
+        </div>
+        <p class="text-xs text-slate-500 -mt-2">*Остаточну вартість підтвердить менеджер після перевірки макета.</p>
+
+        <div class="field"><span>Макет</span>
+          <label class="field-file"><input type="file" name="layout" accept=".pdf,.tif,.tiff,.ai,.zip,.jpg,.jpeg,.png">
+            <span data-file-label data-default="Прикріпити файл макета (PDF, TIFF, AI)">Прикріпити файл макета (PDF, TIFF, AI)</span></label></div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="field"><span>Ім’я</span><input type="text" name="name" autocomplete="name" required></label>
+          <label class="field"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" placeholder="(067) 000-00-00" required></label>
+        </div>
+        <label class="field"><span>Коментар</span><textarea name="comment" rows="2" placeholder="Додаткові побажання"></textarea></label>
+        <p class="form-error text-sm text-magenta-cmyk" role="alert" hidden></p>
+        <button type="submit" class="btn-primary justify-center">Надіслати запит</button>
+      </form>
+      <div class="form-success mt-6" hidden>
+        <p class="text-xl font-semibold">Дякуємо! Запит надіслано.</p>
+        <p class="mt-2 text-slate-600">Ми зателефонуємо вам найближчим часом.</p>
+        <button type="button" class="btn-secondary mt-5" data-modal-close>Закрити</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- МОДАЛЬНЕ ВІКНО: прошивка диплома -->
+  <dialog id="diploma-modal" class="modal" aria-labelledby="diploma-title">
+    <div class="modal__panel">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 id="diploma-title" class="text-2xl font-bold">Прошити диплом онлайн</h2>
+          <p class="mt-1 text-sm text-slate-600">Диплом, дисертація, курсова: оберіть переплет і завантажте PDF.</p>
+        </div>
+        <button type="button" class="modal__close" data-modal-close aria-label="Закрити">×</button>
+      </div>
+      <form class="mt-6 grid gap-5" data-form novalidate>
+        <fieldset class="field"><legend class="mb-1">Тип переплету</legend>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="choice"><input type="radio" name="binding" value="Тверда палітурка" checked><span>Тверда палітурка</span></label>
+            <label class="choice"><input type="radio" name="binding" value="Пружина"><span>Пружина</span></label>
+          </div></fieldset>
+        <fieldset class="field"><legend class="mb-1">Колір обкладинки</legend>
+          <div class="flex flex-wrap gap-2">
+            <label class="swatch"><input type="radio" name="color" value="Синій" checked><span><i style="background:#1E3A8A"></i>Синій</span></label>
+            <label class="swatch"><input type="radio" name="color" value="Чорний"><span><i style="background:#0F172A"></i>Чорний</span></label>
+            <label class="swatch"><input type="radio" name="color" value="Бордовий"><span><i style="background:#7F1D1D"></i>Бордовий</span></label>
+            <label class="swatch"><input type="radio" name="color" value="Зелений"><span><i style="background:#14532D"></i>Зелений</span></label>
+          </div></fieldset>
+        <div class="grid gap-3">
+          <label class="check"><input type="checkbox" name="emboss" data-toggle-target="emboss-text"><span>Додати тиснення</span></label>
+          <label class="field" id="emboss-text" hidden><span>Текст для тиснення</span>
+            <input type="text" name="emboss_text" placeholder="Прізвище, тема роботи, рік"></label>
+        </div>
+        <div class="field"><span>Файл у форматі PDF</span>
+          <label class="field-file"><input type="file" name="pdf" accept=".pdf,application/pdf">
+            <span data-file-label data-default="Завантажити PDF">Завантажити PDF</span></label></div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="field"><span>Ім’я</span><input type="text" name="name" autocomplete="name" required></label>
+          <label class="field"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" placeholder="(067) 000-00-00" required></label>
+        </div>
+        <p class="form-error text-sm text-magenta-cmyk" role="alert" hidden></p>
+        <button type="submit" class="btn-primary justify-center">Надіслати замовлення</button>
+      </form>
+      <div class="form-success mt-6" hidden>
+        <p class="text-xl font-semibold">Дякуємо! Замовлення прийнято.</p>
+        <p class="mt-2 text-slate-600">Менеджер зв’яжеться з вами для підтвердження.</p>
+        <button type="button" class="btn-secondary mt-5" data-modal-close>Закрити</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="bg-ink text-white/70 text-sm">
+    <div class="mx-auto max-w-7xl px-6 py-8 flex flex-col sm:flex-row gap-3 justify-between">
+      <p>© 2012–2026 Друкарня та видавництво «Everest», м. Черкаси</p>
+      <a href="#top" class="hover:text-white transition-colors">Нагору</a>
+    </div>
+  </footer>
+
+  <script src="js/prices.js"></script>
+  <script src="js/i18n-ru.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
