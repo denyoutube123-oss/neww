@@ -16,11 +16,25 @@
 // з якою ви зареєстровані в Resend. Кілька адрес — через кому.
 const MANAGER_EMAILS = ['den.youtube123@gmail.com'];
 
-const MAX_FILE_BYTES = 10 * 1024 * 1024;               // 10 МБ
+// Netlify Functions приймають тіло запиту до ~6 МБ, а Base64 збільшує файл на ~33%,
+// тому безпечний ліміт для самого файлу — 4 МБ.
+const MAX_FILE_BYTES = 4 * 1024 * 1024;
 const ALLOWED_EXT = ['pdf', 'tif', 'tiff', 'ai', 'zip', 'jpg', 'jpeg', 'png'];
 const FORM_TITLES = {
   calc: 'Розрахунок вартості',
   diploma: 'Прошивка диплома онлайн'
+};
+
+// Допустимі синоніми formType → канонічне значення
+const FORM_ALIASES = {
+  calc: 'calc',
+  calculator: 'calc',
+  calculation: 'calc',
+  kalkulyator: 'calc',
+  'calc-form': 'calc',
+  diploma: 'diploma',
+  diplom: 'diploma',
+  'diploma-form': 'diploma'
 };
 
 const json = (statusCode, body) => ({
@@ -34,6 +48,18 @@ const oneLine = value => value.replace(/[\r\n]+/g, ' ');
 const esc = value => String(value).replace(/[&<>"']/g, c => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
 ));
+
+// Визначає тип форми: за formType, а якщо він невідомий — за вмістом details
+function resolveFormType(data) {
+  const raw = String(data.formType || '').trim().toLowerCase();
+  if (FORM_ALIASES[raw]) return FORM_ALIASES[raw];
+  const d = data.details;
+  if (d && typeof d === 'object') {
+    if ('Тип продукції' in d) return 'calc';
+    if ('Тип переплету' in d) return 'diploma';
+  }
+  return '';
+}
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
@@ -55,10 +81,14 @@ exports.handler = async (event) => {
   } catch (e) {
     return json(400, { error: 'Invalid JSON' });
   }
+  if (!data || typeof data !== 'object') return json(400, { error: 'Invalid JSON' });
 
   // --- Перевірка полів ---
-  const formType = String(data.formType || '');
-  if (!FORM_TITLES[formType]) return json(400, { error: 'Unknown formType' });
+  const formType = resolveFormType(data);
+  if (!formType) {
+    console.error('Unknown formType received:', JSON.stringify(data.formType));
+    return json(400, { error: 'Unknown formType', received: clip(data.formType, 50) });
+  }
 
   const name = oneLine(clip(data.name, 100));
   const phone = oneLine(clip(data.phone, 40));

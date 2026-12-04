@@ -70,8 +70,22 @@
 
   /* ---------- Відправка форм (Netlify Function → Resend) ---------- */
   const ENDPOINT = '/.netlify/functions/send-email';
-  const MAX_FILE_MB = 10;   // ліміт розміру вкладення
+  // Netlify Functions приймають тіло запиту до ~6 МБ; Base64 збільшує файл на ~33%,
+  // тому ліміт для вкладення — 4 МБ (має збігатися з MAX_FILE_BYTES у send-email.js).
+  const MAX_FILE_MB = 4;
   const tr = s => (window.EverestI18n ? window.EverestI18n.t(s) : s);
+
+  // Визначає тип форми для бекенду: 'calc' або 'diploma'.
+  // Спочатку дивимось на data-form, інакше — на наявні поля.
+  function resolveFormType(form) {
+    const raw = (form.dataset.form || '').trim().toLowerCase();
+    if (raw === 'calc' || raw === 'diploma') return raw;
+    if (/calc|kalk|розрах/.test(raw)) return 'calc';
+    if (/diplom|диплом/.test(raw)) return 'diploma';
+    if (form.elements.product || form.elements.qty) return 'calc';
+    if (form.elements.binding) return 'diploma';
+    return raw;
+  }
 
   // Читає файл і повертає чистий Base64 (без префікса data:...;base64,)
   function readBase64(file) {
@@ -176,14 +190,15 @@
           try { fileBase64 = await readBase64(file); }
           catch (err) { showError(tr('Не вдалося прочитати файл. Спробуйте інший файл.')); return; }
         }
+        const formType = resolveFormType(form);
         const res = await fetch(ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            formType: form.dataset.form,
+            formType,
             name: form.elements.name.value.trim(),
             phone: phone.value.trim(),
-            details: collectDetails(form, form.dataset.form),
+            details: collectDetails(form, formType),
             fileName: file ? file.name : '',
             fileBase64
           })
